@@ -1,0 +1,37 @@
+name: token-optimizer
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: token-optimizer-app:latest
+    container_name: token-optimizer-container
+    
+    # 1. Forward the internal container port 8000 to your host machine's port 8000
+    ports:
+      - "8000:8000"
+
+    # 2. Restart Policy: Automatically reboot if the app crashes or becomes unhealthy
+    restart: always
+
+    # 3. Resource Limits: Prevent container memory from spiking out of control
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1GB
+        reservations:
+          memory: 256MB
+
+    # 4. Log Management: Cap log file generation so your host disk never chokes
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # 5. Environment Fallbacks
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1

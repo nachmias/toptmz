@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import httpx
+from routes import router as api_router  # 1. Import your mini-router
 
 # The lifespan manager handles persistent connections for your server
 @asynccontextmanager
@@ -13,6 +14,8 @@ async def lifespan(app: FastAPI):
     # Automatically cleans up and closes open network sockets when the server stops
 
 app = FastAPI(title="Token Optimizer", lifespan=lifespan)
+
+app.include_router(api_router)
 
 ALLOWED_ORIGINS = ["*"] 
 
